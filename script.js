@@ -1,6 +1,6 @@
-let humanScore = 0;
-let computerScore = 0;
-let draw = 0;
+   let humanScore = 0;
+   let computerScore = 0;
+   let draw = 0;
 
 function getComputerChoice() {
    let rock = Math.random();
@@ -15,71 +15,70 @@ function getComputerChoice() {
     return "Paper" 
    }
   
-}
+} 
 
 // console.log(getComputerChoice());
 
 function getHumanChoice() {
-    let rock = "Rock";
-    let scissors = "Scissors";
-    let paper = "Paper";
-
+    
     let choice = prompt("Your choice: ").toLowerCase(); 
 
     if (choice === "rock") {
-            return rock;
+            return "Rock";
    } else if (choice === "scissors") {
-        return scissors
+        return "Scissors"
    } else if (choice === "paper") {
-        return paper;
+        return "Paper";
    } else {
       return "not a valid option"
     }
   
 } 
 
+//  let humanSelection = getHumanChoice();
+//  let computerSelection = getComputerChoice();
+
+
 // console.log(getHumanChoice());
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-function playRound(humanSelection, computerSelection) {
-
-
+ 
+   function playRound(humanChoice, computerChoice) {
      
-   if (humanSelection === computerSelection) {
+      
+   if (humanChoice === computerChoice) {
       draw++;
-      console.log("Human chose "+ humanSelection + ", Computer chose " + computerSelection)
+      console.log(`Human chose ${humanChoice}, Computer chose ${computerChoice}`)
       return console.log("Its a Draw!");
    }
-      else if (humanSelection === "Paper" && computerSelection === "Rock") {
-        console.log("Human chose "+ humanSelection + ", Computer chose " + computerSelection)
+      else if (humanChoice === "Paper" && computerChoice === "Rock") {
+        console.log(`Human chose ${humanChoice}, Computer chose ${computerChoice}`)
         console.log("Human Wins!, Paper beats Rock!")
         humanScore++;
-     } else if (humanSelection === "Paper" && computerSelection === "Scissors") {
-         console.log("Human chose "+ humanSelection + ", Computer chose " + computerSelection)
+     } else if (humanChoice === "Paper" && computerChoice === "Scissors") {
+         console.log(`Human chose ${humanChoice}, Computer chose ${computerChoice}`)
 
         computerScore++;
         return console.log("Computer wins!, Scissors beats paper!")
         
-     } else if (humanSelection === "Rock" && computerSelection === "Paper") {
-         console.log("Human chose "+ humanSelection + ", Computer chose " + computerSelection)
+     } else if (humanChoice === "Rock" && computerChoice === "Paper") {
+         console.log(`Human chose ${humanChoice}, Computer chose ${computerChoice}`)
 
         console.log("Computer Wins!, Paper beats Rock!")
         computerScore++;
-     } else if (humanSelection === "Rock" && computerSelection === "Scissors") {
-         console.log("Human chose "+ humanSelection + ", Computer chose " + computerSelection)
+     } else if (humanChoice === "Rock" && computerChoice === "Scissors") {
+         console.log(`Human chose ${humanChoice}, Computer chose ${computerChoice}`)
 
         humanScore++;
         return console.log("Human wins!, Rock beats Scissors!")
       
-     } else if (humanSelection === "Scissors" && computerSelection === "Paper") {
-         console.log("Human chose "+ humanSelection + ", Computer chose " + computerSelection)
+     } else if (humanChoice === "Scissors" && computerChoice === "Paper") {
+         console.log(`Human chose ${humanChoice}, Computer chose ${computerChoice}`)
 
         console.log("Human wins!, Scissors beat paper!")
         humanScore++;
-     } else if(humanSelection === "Scissors" && computerSelection === "Rock") {
-        console.log("Human chose "+ humanSelection + ", Computer chose " + computerSelection)
+     } else if(humanChoice === "Scissors" && computerChoice === "Rock") {
+        console.log(`Human chose ${humanChoice}, Computer chose ${computerChoice}`)
 
         computerScore++;
         return console.log("Computer wins!, Rock beats Scissors!")
@@ -88,18 +87,32 @@ function playRound(humanSelection, computerSelection) {
       return "Not a valid input"
      }
 
-   }
 
 
-function playGame(num) {
-   num = 0;
-  while(num <= 5) {
-   num++;
-   playRound(humanSelection, computerSelection);
-
-  }
 }
 
+
+
+   function playGame() {
+
+      for(let i = 1; i <= 5; i++) {
+          let humanSelection = getHumanChoice();
+          let computerSelection = getComputerChoice();
+         playRound(humanSelection, computerSelection);
+      }
+
+
+   }
+
+   playGame();
+
+   
+
+
+
+// playRound(humanSelection, computerSelection);
+// console.log(humanScore);
+// console.log(computerScore);
 
 
 
